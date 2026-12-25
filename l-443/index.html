@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>l-443 - 4G LTE Modem Router</title>
+<style>
+:root{
+  --nav:#003380; --btn:#1e3a8a; --btn-h:#16307a; --sec:#c5d9ed; --side:#dbe9f4;
+  --side-act:#003380; --logo:#0047ab; --orange:#ff8c00; --ink:#333; --line:#d7dee6;
+  --bg:#f5f8fa; --green:#37b34a; --muted:#7a8794;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#e9eef3;color:var(--ink);font-size:14px}
+a{color:var(--btn);text-decoration:none;cursor:pointer}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 18px rgba(0,0,0,.12)}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{line-height:1}
+.logo .b{font-size:24px;font-weight:800;color:var(--logo);letter-spacing:1px}
+.logo .s{font-size:11px;color:#8a97a5;letter-spacing:3px;font-weight:600}
+.lang{margin-left:6px}
+.lang select{padding:4px 8px;border:1px solid #c3ccd6;border-radius:3px;background:#fff}
+.hicons{margin-left:auto;display:flex;align-items:center;gap:14px}
+.lte-badge{display:flex;align-items:center;gap:4px;background:#e3eefb;border:1px solid #bcd4f0;border-radius:4px;padding:3px 7px;color:var(--logo);font-weight:700;font-size:12px}
+.lte-badge .tri{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--orange)}
+.sig{display:flex;align-items:flex-end;gap:2px;height:18px}
+.sig i{width:4px;background:var(--green);border-radius:1px}
+.sig i:nth-child(1){height:5px}.sig i:nth-child(2){height:9px}.sig i:nth-child(3){height:13px}.sig i:nth-child(4){height:17px}
+.hicon{position:relative;color:#5a6b7b;display:flex;align-items:center}
+.hicon svg{width:22px;height:22px;fill:#5a6b7b}
+.hicon.green svg{fill:var(--green)}
+.badge{position:absolute;top:-6px;right:-7px;background:#e23b3b;color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:0 4px;line-height:14px}
+.wifi-n{font-size:12px;color:#5a6b7b;font-weight:700;margin-left:2px}
+.logout{font-weight:600}
+
+/* ---------- nav ---------- */
+nav{display:flex;background:var(--nav);flex-wrap:wrap}
+nav button{background:none;border:none;color:#fff;padding:12px 18px;font-size:14px;font-weight:600;border-right:1px solid rgba(255,255,255,.08)}
+nav button:hover{background:rgba(255,255,255,.1)}
+nav button.active{background:#1e4fa3;box-shadow:inset 0 -3px 0 #7fb0ff}
+
+/* ---------- page header band ---------- */
+.pband{background:var(--nav);color:#fff;padding:16px 22px;position:relative}
+.pband .back{position:absolute;left:18px;top:16px;font-size:22px;color:#fff;cursor:pointer;line-height:1}
+.pband h1{font-size:19px;text-align:center;font-weight:700}
+.pband p{font-size:12px;text-align:center;color:#cdd9ef;margin-top:6px;max-width:760px;margin-left:auto;margin-right:auto;line-height:1.5}
+
+/* ---------- layout ---------- */
+.body{display:flex;min-height:420px}
+.sidebar{width:210px;background:var(--side);padding:10px 0;flex-shrink:0}
+.sidebar a{display:block;padding:11px 18px;color:#243b55;font-weight:600;font-size:13px;border-left:3px solid transparent}
+.sidebar a:hover{background:#cfe0f0}
+.sidebar a.active{background:var(--side-act);color:#fff;border-left-color:var(--orange)}
+.main{flex:1;padding:20px 26px;background:#fff;min-width:0}
+.main.full{padding:20px 26px}
+
+/* ---------- sections / forms ---------- */
+.sec-h{background:var(--sec);color:#1c2b3a;font-weight:700;padding:8px 12px;font-size:14px;margin:18px 0 0;border-radius:2px}
+.sec-h:first-child{margin-top:0}
+.sec-h .q{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--btn);color:#fff;align-items:center;justify-content:center;font-size:12px;margin-left:6px;vertical-align:middle}
+table.form{width:100%;border-collapse:collapse}
+table.form td{padding:9px 12px;border-bottom:1px solid #eef2f6;vertical-align:middle}
+table.form td.lab{width:230px;color:#3a4a5a;font-weight:600}
+.req{color:#e23b3b;margin-left:2px}
+table.form tr:nth-child(even){background:#f8fafc}
+input[type=text],input[type=password],input[type=number],select{padding:6px 9px;border:1px solid #c3ccd6;border-radius:3px;background:#fff;min-width:200px}
+input:focus,select:focus{outline:none;border-color:var(--btn)}
+input[readonly]{background:#f1f4f7;color:#5a6b7b}
+.radio,.check{display:inline-flex;align-items:center;gap:6px;margin-right:18px;cursor:pointer;font-weight:500}
+.radio input,.check input{accent-color:var(--btn);width:15px;height:15px;min-width:0}
+.hint{color:var(--muted);font-size:12px;margin-left:8px}
+.apply-row{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.btn{background:var(--btn);color:#fff;border:none;padding:8px 22px;border-radius:3px;font-weight:600;font-size:13px}
+.btn:hover{background:var(--btn-h)}
+.btn.light{background:#9db8d8;color:#fff}
+.btn.light:hover{background:#8aa6c9}
+.btn.ghost{background:#fff;color:var(--btn);border:1px solid var(--btn)}
+.helpbar{background:#eef2f6;margin-top:20px;padding:9px 12px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;border-radius:2px}
+.helpbar .q{width:20px;height:20px;border-radius:50%;background:var(--btn);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+
+/* ---------- data tables ---------- */
+table.data{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+table.data th{background:var(--sec);color:#1c2b3a;padding:8px 10px;text-align:left;font-weight:700;border:1px solid #cdd9e6}
+table.data td{padding:8px 10px;border:1px solid #e2e8f0}
+table.data tr:nth-child(even) td{background:#f8fafc}
+.kv{width:100%;border-collapse:collapse}
+.kv td{padding:7px 12px;border-bottom:1px solid #eef2f6}
+.kv td.k{width:46%;color:#3a4a5a;font-weight:600}
+.kv tr:nth-child(even){background:#f8fafc}
+
+/* ---------- sub tabs ---------- */
+.subtabs{display:flex;gap:2px;margin-bottom:16px;border-bottom:2px solid var(--nav)}
+.subtabs button{background:#eef2f6;border:none;padding:8px 18px;font-weight:600;color:#3a4a5a;border-radius:3px 3px 0 0}
+.subtabs button.active{background:var(--nav);color:#fff}
+
+/* ---------- home widgets ---------- */
+.home-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.widget{border:1px solid var(--line);border-radius:4px;padding:14px}
+.widget h3{font-size:14px;color:#1c2b3a;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.widget h3 a{font-size:12px;font-weight:600}
+.gauge{width:130px;height:130px;border-radius:50%;margin:6px auto;background:conic-gradient(var(--green) 0deg, var(--green) var(--deg), #2b2b2b var(--deg), #2b2b2b 360deg);display:flex;align-items:center;justify-content:center;position:relative}
+.gauge::before{content:'';position:absolute;inset:12px;border-radius:50%;background:#fff}
+.gauge span{position:relative;font-size:26px;font-weight:800;color:#2b2b2b}
+.wkv{width:100%;font-size:12.5px;border-collapse:collapse}
+.wkv td{padding:4px 0;border-bottom:1px solid #f0f3f6}
+.wkv td.k{color:#5a6b7b;width:48%}
+.wkv td.v{color:#1c2b3a;font-weight:600;text-align:right}
+.toggle{display:inline-flex;align-items:center;gap:8px}
+.toggle .track{width:42px;height:22px;border-radius:12px;background:var(--green);position:relative;cursor:pointer}
+.toggle .track.off{background:#c3ccd6}
+.toggle .knob{position:absolute;top:2px;left:22px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle .track.off .knob{left:2px}
+.toggle .st{font-weight:700;color:var(--green)}
+.toggle .track.off + .st{color:var(--muted)}
+.bar{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--green)}
+.legend{font-size:12px;color:#5a6b7b;display:flex;gap:14px;margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:middle}
+
+/* ---------- login ---------- */
+#loginWrap{position:fixed;inset:0;background:linear-gradient(#dfe6ec,#9fb2c6);display:flex;align-items:center;justify-content:center;z-index:50}
+.login-card{background:#fff;border-left:5px solid var(--orange);box-shadow:0 8px 30px rgba(0,0,0,.25);width:360px;padding:26px 30px;border-radius:3px}
+.login-card .lh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.login-card .lh .b{font-size:22px;font-weight:800;color:var(--logo)}
+.login-card .lh .t{font-size:12px;color:#8a97a5}
+.login-card label{display:block;color:#5a6b7b;font-size:13px;margin:12px 0 5px}
+.login-card input{width:100%;padding:9px 10px;border:1px solid #c3ccd6;border-radius:3px}
+.login-card .btn{width:100%;margin-top:20px;padding:10px}
+.login-card .err{color:#e23b3b;font-size:12px;margin-top:10px;min-height:16px}
+.login-card .foot{display:flex;justify-content:flex-end;margin-top:16px}
+.login-card .tri-logo{width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:24px solid var(--logo);position:relative}
+
+/* ---------- footer ---------- */
+footer{background:var(--nav);color:#fff;text-align:center;padding:12px;font-size:12px}
+
+/* ---------- modal / toast ---------- */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:60}
+.modal-card{background:#fff;border-radius:5px;width:380px;padding:24px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.modal-card h3{margin-bottom:14px;color:#1c2b3a}
+.modal-card .ok{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.modal-card p{color:#3a4a5a;line-height:1.6;margin-bottom:20px}
+.modal-card .row{display:flex;gap:12px;justify-content:center}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1c2b3a;color:#fff;padding:11px 22px;border-radius:4px;font-size:13px;opacity:0;transition:opacity .25s;z-index:70;pointer-events:none}
+#toast.show{opacity:1}
+.console{background:#1c2b3a;color:#7CFC9A;font-family:Consolas,monospace;font-size:12px;padding:12px;border-radius:3px;min-height:150px;white-space:pre-wrap;margin-top:12px}
+@media(max-width:820px){.home-grid{grid-template-columns:1fr}.body{flex-direction:column}.sidebar{width:100%;display:flex;flex-wrap:wrap}.sidebar a{border-left:none;border-bottom:3px solid transparent}.sidebar a.active{border-bottom-color:var(--orange)}nav button{padding:10px 12px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app" style="display:none">
+  <header>
+    <div class="logo"><div class="b">SHATEL</div><div class="s">SKY FIBER</div></div>
+    <div class="lang"><select id="langSel"><option>English</option><option>فارسی</option></select></div>
+    <div class="hicons">
+      <div class="lte-badge"><span class="tri"></span>LTE</div>
+      <div class="sig"><i></i><i></i><i></i><i></i></div>
+      <div class="hicon green" title="Data"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.5 0 3 2.5 3 8s-1.5 8-3 8-3-2.5-3-8 1.5-8 3-8zM4.5 9h15M4.5 15h15" stroke="#37b34a" stroke-width="1.4" fill="none"/></svg></div>
+      <div class="hicon" title="SMS"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="#5a6b7b" stroke-width="1.6"/><path d="M3 6l9 7 9-7" fill="none" stroke="#5a6b7b" stroke-width="1.6"/></svg><span class="badge">1</span></div>
+      <div class="hicon green" title="Battery"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="17" height="9" rx="2" fill="none" stroke="#37b34a" stroke-width="1.6"/><rect x="4" y="10" width="12" height="5" fill="#37b34a"/><rect x="20" y="10.5" width="2.5" height="4" fill="#37b34a"/></svg></div>
+      <div class="hicon" title="Wi-Fi"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0" fill="none" stroke="#5a6b7b" stroke-width="1.7"/><circle cx="12" cy="19" r="1.6" fill="#5a6b7b"/></svg><span class="wifi-n">2</span></div>
+      <a class="logout" id="logoutBtn">Logout</a>
+    </div>
+  </header>
+  <nav id="nav"></nav>
+  <div id="page"></div>
+  <footer>powered by FARDKIA</footer>
+</div>
+
+<div id="loginWrap">
+  <div class="login-card">
+    <div class="lh"><span class="b">SHATEL</span><span class="t">4G LTE Modem Router</span></div>
+    <label>Username</label>
+    <input type="text" id="loginUser" value="admin">
+    <label>Password</label>
+    <input type="password" id="loginPass" value="admin">
+    <button class="btn" id="loginBtn">Login</button>
+    <div class="err" id="loginErr"></div>
+    <div class="foot"><div class="tri-logo"></div></div>
+  </div>
+</div>
+
+<div id="modal"><div class="modal-card" id="modalCard"></div></div>
+<div id="toast"></div>
+<script>'use strict';
+/* ================= state ================= */
+const DEFAULTS = {
+  auth:{user:'admin',pass:'admin'},
+  internet:{connected:true, wanip:'100.118.148.197', dns:'172.18.123.3,172.18.123.2',
+    imei:'861276070321199', imsi:'432080021105006', sn:'8630702348', landomain:'m.home',
+    fw:'SkyFiber_V5.11', rsrp:-70, sinr:15, cellid:'0173639-073', band:1, physcell:499, enodeb:173639, antenna:'External',
+    plmn:'(Shatel)/43208', rsrq:-8, rssi:-71, cqi:10, mcs:19, roaming:'No', service:'Normal'},
+  dhcp:{ip:'192.168.1.1', mask:'255.255.255.0', server:'Enabled', dns:'192.168.1.1', pool1:'192.168.1.100', pool2:'192.168.1.200', lease:24},
+  nat:'Enabled',
+  wifi:{switch:'Enabled', ssid:'SkyFiber_0470', broadcast:'Enabled', security:'WPA/WPA2-PSK(TKIP/AES)', psk:'12345678', max:32,
+    wps:'Enabled', wifimac:'30:A2:20:68:04:70', lanmac:'30:A2:20:97:04:70', bw:'20MHz/40MHz', channel:'Auto'},
+  apn:{profile:'Default', pdp:'IPv4', name:'Default', apn:'', auth:'NONE', user:'', pass:''},
+  netsel:'AUTO', opmode:'Route', roaming:'Enabled',
+  pin:{status:'Disabled', current:'', left:3},
+  cell:{lock:'Enabled', reg:'100/499', status:'UnLocked', freq:'---', lockid:'---', infreq:'', incell:''},
+  ddns:{enable:'Enable', provider:'dyndns.org', account:'', pass:'', domain:'', status:''},
+  firewall:'Enabled', pf:'Enabled',
+  time:{mode:'Sntp auto Synchronization', sntp:'time-nw.nist.gov', tz:'(GMT+03:30) Teheran', dst:'Disable'},
+  data:{mgmt:'Enabled', plan:0, used:0},
+  vs:[],
+  uptime:326
+};
+let S = load();
+function load(){ try{ const r=localStorage.getItem('l443'); if(r){ return Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), JSON.parse(r)); } }catch(e){} return JSON.parse(JSON.stringify(DEFAULTS)); }
+function persist(){ try{ localStorage.setItem('l443', JSON.stringify(S)); }catch(e){} }
+function get(p){ return p.split('.').reduce((o,k)=>o==null?o:o[k], S); }
+function set(p,v){ const ks=p.split('.'); let o=S; for(let i=0;i<ks.length-1;i++)o=o[ks[i]]; o[ks[ks.length-1]]=v; persist(); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+const $=s=>document.querySelector(s);
+
+/* ================= helpers ================= */
+let uid=0;
+function txt(key,val,ro){ const id='f'+(uid++); const v=val!=null?val:get(key); return `<input type="text" id="${id}" data-key="${key}" value="${esc(v)}" ${ro?'readonly':''}>`; }
+function pass(key,val){ const id='f'+(uid++); const v=val!=null?val:get(key); return `<input type="password" id="${id}" data-key="${key}" value="${esc(v)}">`; }
+function num(key,min,max){ const id='f'+(uid++); return `<input type="number" id="${id}" data-key="${key}" value="${esc(get(key))}" ${min!=null?`min="${min}"`:''} ${max!=null?`max="${max}"`:''}>`; }
+function sel(key,opts,val){ const id='f'+(uid++); const cur=val!=null?val:get(key); return `<select id="${id}" data-key="${key}">`+opts.map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')+`</select>`; }
+function radio(key,opts,val){ const cur=val!=null?val:get(key); return opts.map(o=>`<label class="radio"><input type="radio" name="r${key}" data-key="${key}" value="${esc(o)}" ${o===cur?'checked':''}>${esc(o)}</label>`).join(''); }
+function check(key,label,val){ const cur=val!=null?val:get(key); return `<label class="check"><input type="checkbox" data-key="${key}" ${cur==='yes'||cur===true?'checked':''}>${esc(label)}</label>`; }
+function row(label,control,req,hint){ return `<tr><td class="lab">${esc(label)}${req?'<span class="req">*</span>':''}</td><td>${control}${hint?`<span class="hint">${esc(hint)}</span>`:''}</td></tr>`; }
+function form(rows){ return `<table class="form">${rows}</table>`; }
+function sec(title,body,q){ return `<div class="sec-h">${esc(title)}${q?'<span class="q">?</span>':''}</div>${body}`; }
+function applyRow(extra){ return `<div class="apply-row">${extra||''}<button class="btn" onclick="savePage()">Apply</button></div>`; }
+function helpbar(t){ return `<div class="helpbar"><span class="q">?</span>${esc(t||'For advanced parameters, set them in other menu.')}</div>`; }
+function kv(pairs){ return `<table class="kv">`+pairs.map(p=>`<tr><td class="k">${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`).join('')+`</table>`; }
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2200); }
+function modal(html){ $('#modalCard').innerHTML=html; $('#modal').style.display='flex'; }
+function closeModal(){ $('#modal').style.display='none'; }
+function confirmModal(msg,onYes){ modal(`<h3>Confirm</h3><div class="ok">&#10003;</div><p>${esc(msg)}</p><div class="row"><button class="btn ghost" id="mYes">Yes</button><button class="btn ghost" id="mNo">No</button></div>`); $('#mYes').onclick=()=>{closeModal();onYes();}; $('#mNo').onclick=closeModal; }
+
+/* collect form values into state */
+function collect(){ document.querySelectorAll('[data-key]').forEach(el=>{ const k=el.dataset.key; if(el.type==='radio'){ if(el.checked) set(k,el.value); } else if(el.type==='checkbox'){ set(k, el.checked?'yes':'no'); } else { set(k, el.value); } }); }
+function savePage(){ collect(); toast('Settings applied successfully.'); render(); }
+
+/* ================= chrome ================= */
+const TABS=['Home','Quick Settings','Device Settings','SMS','USSD','Phonebook','Firewall','System Settings','LTE INFO'];
+let curTab='Home', curSub='', curSub2='', curTab2='';
+function renderNav(){ $('#nav').innerHTML=TABS.map(t=>`<button class="${t===curTab?'active':''}" onclick="goTab('${t}')">${t}</button>`).join(''); }
+function goTab(t){ curTab=t; curSub=''; curSub2=''; curTab2=''; render(); }
+function goSub(s){ curSub=s; curSub2=''; curTab2=''; render(); }
+function goSub2(s){ curSub2=s; curTab2=''; render(); }
+function goTab2(s){ curTab2=s; render(); }
+function sidebar(items,active,fn){ return `<div class="sidebar">`+items.map(i=>`<a class="${i===active?'active':''}" onclick="${fn}('${i}')">${esc(i)}</a>`).join('')+`</div>`; }
+function band(title,desc,back){ return `<div class="pband">${back?`<span class="back" onclick="${back}">&#8249;</span>`:''}<h1>${esc(title)}</h1>${desc?`<p>${esc(desc)}</p>`:''}</div>`; }
+function layout(title,desc,side,main,back){ return band(title,desc,back)+`<div class="body">${side||''}<div class="main ${side?'':'full'}">${main}</div></div>`; }
+
+/* ================= HOME ================= */
+function gauge(pct){ return `<div class="gauge" style="--deg:${pct*3.6}deg"><span>${pct}%</span></div>`; }
+function wkv(pairs){ return `<table class="wkv">`+pairs.map(p=>`<tr><td class="k">${esc(p[0])}</td><td class="v">${esc(p[1])}</td></tr>`).join('')+`</table>`; }
+function pageHome(){
+  const i=S.internet, w=S.wifi, d=S.dhcp;
+  const conn=i.connected;
+  const left=`
+   <div class="widget"><h3>Memory Usage <a onclick="goTab('Device Settings')">Settings</a></h3>${gauge(62)}</div>
+   <div class="widget" style="margin-top:18px"><h3>Internet <a onclick="goTab('Device Settings')">Settings</a></h3>
+     <div style="margin-bottom:10px"><span style="color:#5a6b7b;font-size:12.5px">Internet Connection</span><br>
+       <span class="toggle"><span class="track ${conn?'':'off'}" onclick="toggleInternet()"><span class="knob"></span></span><span class="st">${conn?'ON':'OFF'}</span></span></div>
+     ${wkv([['IMEI',i.imei],['IMSI',i.imsi],['S/N',i.sn],['LAN Domain',i.landomain],['WAN IP Address',conn?i.wanip:'--'],['WAN IPv6 Address','--']])}
+   </div>
+   <div class="widget" style="margin-top:18px"><h3>Statistics <a onclick="goSub('Statistics Settings');goTab('Device Settings')">Settings</a></h3>${wkv([['Used','-'],['Total','-']])}</div>`;
+  const mid=`
+   <div class="widget"><h3>Advanced <a onclick="goTab('Device Settings')">Settings</a></h3>
+     ${wkv([['Firmware Version',i.fw],['RSRP (dBm)',i.rsrp+' dBm']])}
+     <div class="bar"><i style="width:70%"></i></div>
+     ${wkv([['SINR',i.sinr],['Cell Id',i.cellid],['BAND',i.band],['PhysCellId',i.physcell],['eNodeB ID',i.enodeb],['Antenna Status',i.antenna]])}
+   </div>
+   <div class="widget" style="margin-top:18px"><h3>DHCP</h3>${wkv([['IP Address',d.ip],['DHCP IP Pool',d.pool1+' - '+d.pool2]])}</div>`;
+  const right=`
+   <div class="widget"><h3>Cpu Usage</h3>${gauge(32)}</div>
+   <div class="widget" style="margin-top:18px"><h3>Home Network <a onclick="goSub('Home Network');goTab('Device Settings')">Settings</a></h3>${wkv([['Cable',1],['Wireless',2]])}</div>
+   <div class="widget" style="margin-top:18px"><h3>Wireless <a onclick="goSub('Wireless Settings');goTab('Device Settings')">Settings</a></h3>
+     ${wkv([['Network Name(SSID)',w.ssid],['Max Access Number',w.max],['Wifi Mac',w.wifimac],['Lan Mac',w.lanmac],['Channel Bandwidth',w.bw]])}
+     <div class="apply-row" style="margin-top:12px"><button class="btn" onclick="doReboot()">Restart Device</button></div></div>`;
+  return band('Home')+`<div class="main full"><div class="home-grid"><div>${left}</div><div>${mid}</div><div>${right}</div></div></div>`;
+}
+function toggleInternet(){ S.internet.connected=!S.internet.connected; persist(); render(); }
+
+/* ================= STATUS (LTE INFO) ================= */
+function pageLTE(){
+  const i=S.internet;
+  const L=[['Connect Operator','Shatel'],['Connection State','Internet'],['BandWidth','20MHz'],['UL Frequency','100'],['UL MCS','100'],['RSRP0',i.rsrp],['RSRQ0',-11],['RSSI0',-42],['SINR1','14.40'],['CQI',i.cqi],['RRC State','-42'],['Transfer Mode','-42'],['TX Power','23'],['DL EARFCN','100'],['ECI','173639-73'],['Tracking Area Code','22462'],['DL Throughput','38856']];
+  const R=[['Connected Time',fmtUp(S.uptime)],['UL EARFCN','9'],['DL Frequency','100'],['DL MCS','14'],['RSRP1',-72],['RSRQ1',-17],['RSSI1',-39],['SINR1','12.30'],['C-RNTI','12361'],['EMM State','-42'],['Rank Indicator','2'],['PCI',i.physcell],['eNodeB ID',i.enodeb],['Registered PLMN','Shatel/43208'],['UL Throughput','105480'],['Cell ID','73']];
+  const col=p=>`<table class="kv">`+p.map(x=>`<tr><td class="k">${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')+`</table>`;
+  return layout('LTE INFO','',null,`<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px"><div>${col(L)}</div><div>${col(R)}</div></div>`,'goTab(\'Home\')');
+}
+function fmtUp(s){ const h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60; return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0'); }
+
+/* ================= QUICK SETTINGS wizard ================= */
+let wStep=0;
+function pageQuick(){
+  const desc='The wizard will show you how to set up basic parameters of gateway safely. Click "Previous" & "Next" to navigate, and click "Apply" to save settings.For advanced parameters, set them in other menu.';
+  let body='', btns='';
+  if(wStep===0){
+    body=sec('SSID',form(row('Network Name(SSID)',txt('wifi.ssid'),true)+row('SSID Broadcast',radio('wifi.broadcast',['Enabled','Disabled']))));
+    btns=`<button class="btn" onclick="wPrev()">Previous</button><button class="btn" onclick="wNext()">Next</button>`;
+  } else if(wStep===1){
+    body=sec('Security Mode',form(row('Security Mode',sel('wifi.security',['WPA/WPA2-PSK(TKIP/AES)','WPA2-PSK(AES)','WPA-PSK(TKIP)','Disabled']))+row('Pass Phrase',pass('wifi.psk'),true)+row('',check('wifi.showpass','Display Password','no'))));
+    btns=`<button class="btn" onclick="wPrev()">Previous</button><button class="btn" onclick="wNext()">Next</button>`;
+  } else {
+    body=sec('Configuration as Follows',kv([['Network Name(SSID)',S.wifi.ssid],['SSID Broadcast',S.wifi.broadcast],['Security Mode',S.wifi.security]]));
+    btns=`<button class="btn" onclick="wPrev()">Previous</button><button class="btn" onclick="wApply()">Apply</button>`;
+  }
+  return band('Quick Settings',desc)+`<div class="main full"><div class="apply-row" style="margin-top:0;margin-bottom:16px">${btns}</div>${body}${helpbar()}</div>`;
+}
+function wPrev(){ collect(); if(wStep>0)wStep--; render(); }
+function wNext(){ collect(); if(wStep<2)wStep++; render(); }
+function wApply(){ collect(); confirmModal('All connected Wi-Fi devices will probably need to reconnect when Wi-Fi configuration changes. Continue?',()=>{ toast('Quick settings applied.'); wStep=0; goTab('Home'); }); }
+
+/* ================= DEVICE SETTINGS ================= */
+const DS_GROUPS=['Advanced Settings','Internet Settings','Statistics Settings','Home Network','Wireless Settings','VPN Setting'];
+function pageDevice(){
+  if(!curSub) curSub='Home Network';
+  const side=sidebar(DS_GROUPS,curSub,'goSub');
+  let inner='';
+  if(curSub==='Advanced Settings') inner=grpAdvanced();
+  else if(curSub==='Internet Settings') inner=grpInternet();
+  else if(curSub==='Wireless Settings') inner=grpWireless();
+  else if(curSub==='Home Network') inner=grpHomeNetwork();
+  else if(curSub==='Statistics Settings') inner=grpStatistics();
+  else if(curSub==='VPN Setting') inner=grpVPN();
+  return band('Device Settings','', 'goTab(\'Home\')')+`<div class="body">${side}<div class="main">${inner}</div></div>`;
+}
+function nested(sideItems,active,content,title,desc){
+  return `<div style="display:flex;gap:0;margin:-20px -26px"><div class="sidebar" style="background:#eaf2f9">${sideItems.map(i=>`<a class="${i===active?'active':''}" onclick="goSub2('${i}')">${esc(i)}</a>`).join('')}</div><div style="flex:1;padding:20px 26px;min-width:0">${title?`<div class="sec-h" style="margin-top:0">${esc(title)}</div>`:''}${content}</div></div>`;
+}
+/* --- Advanced Settings --- */
+const ADV=['DHCP','Nat','Static IP','DDNS','SNMP','PIN Management','Cell Locking','Route Settings','Access Control'];
+function grpAdvanced(){
+  if(!curSub2) curSub2='DHCP';
+  let c='';
+  if(curSub2==='DHCP'){ const d=S.dhcp;
+    c=form(row('IP Address',txt('dhcp.ip'),true)+row('Subnet Mask',txt('dhcp.mask'),true)+row('DHCP Server',radio('dhcp.server',['Enabled','Disabled']))+row('DHCP DNS',txt('dhcp.dns'),true)+row('DHCP IP Pool',txt('dhcp.pool1')+' - '+txt('dhcp.pool2'),true)+row('DHCP Lease Time',num('dhcp.lease',1,168),'hour(s)'))+applyRow()+helpbar();
+  } else if(curSub2==='Nat'){ c=form(row('Main Nat',radio('nat',['Enabled','Disabled'])))+applyRow()+helpbar();
+  } else if(curSub2==='Static IP'){ let rows=''; for(let r=0;r<5;r++){ rows+=row('IP',`<input type="text" data-key="staticip.${r}.ip" value="">`)+row('MAC',`<input type="text" data-key="staticip.${r}.mac" value="">`); }
+    c=sec('Static IP Switch',form(row('Static IP Switch',radio('staticswitch',['Enabled','Disabled'],'Disabled'))))+sec('Static IP Settings',form(rows))+`<div class="apply-row"><span class="hint">&#171; &nbsp;<b style="color:var(--btn)">1</b>&nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp;&#187;</span><button class="btn" onclick="savePage()">Apply</button></div>`;
+  } else if(curSub2==='DDNS'){ c=form(row('DDNS',sel('ddns.enable',['Enable','Disable']))+row('Dynamic DNS Provider',sel('ddns.provider',['dyndns.org','no-ip.com','changeip.com']))+row('Account',txt('ddns.account'),true)+row('Password',pass('ddns.pass'),true)+row('',check('ddns.show','Display Password','no'))+row('Domain Name',txt('ddns.domain'),true)+row('DDNS Status',txt('ddns.status','',true)))+applyRow()+helpbar();
+  } else if(curSub2==='SNMP'){ c=form(row('SNMP',radio('snmp',['Enabled','Disabled'],'Disabled'))+row('Read Community',txt('snmpread','public'))+row('Write Community',txt('snmpwrite','private')))+applyRow()+helpbar();
+  } else if(curSub2==='PIN Management'){ c=form(row('PIN Status',radio('pin.status',['Enabled','Disabled']))+row('Current PIN',txt('pin.current'),true)+row('Attempts Left: '+S.pin.left,''))+applyRow()+helpbar();
+  } else if(curSub2==='Cell Locking'){ const cl=S.cell; c=form(row('Lock Cell Switch',radio('cell.lock',['Enabled','Disabled']))+row('Current Register Cell Id',txt('cell.reg',cl.reg,true))+row('Current Lock Cell Status',txt('cell.status',cl.status,true))+row('Frequency',txt('cell.freq',cl.freq,true))+row('Lock Cell Id',txt('cell.lockid',cl.lockid,true))+row('Input Frequency',txt('cell.infreq'),true)+row('Input Cell Id',txt('cell.incell'),true))+applyRow()+helpbar();
+  } else if(curSub2==='Route Settings'){ c=form(row('Destination IP',txt('route.dst',''))+row('Subnet Mask',txt('route.mask',''))+row('Gateway',txt('route.gw','')))+applyRow()+helpbar();
+  } else if(curSub2==='Access Control'){ c=sec('Current Filter List',`<table class="data"><tr><th>Index</th><th>Access Source</th><th>Service</th><th>IP Address Range</th><th>Action</th><th>Status</th><th>Operation</th></tr>`+
+    [['1','LAN','HTTP','...','Drop','Disabled'],['2','LAN','ICMP','...','Drop','Disabled'],['3','WAN','ICMP','...','Accept','Disabled'],['4','WAN','HTTP','...','Accept','Disabled']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}<td><button class="btn light" style="padding:3px 12px">Edit</button></td></tr>`).join('')+`</table>`)+helpbar();
+  }
+  return nested(ADV,curSub2,c,'Advanced Settings');
+}
+/* --- Internet Settings (Connection Settings) --- */
+const INET=['Network Selection','APN','Operation Mode','Data Roaming'];
+function grpInternet(){
+  if(!curSub2) curSub2='Network Selection';
+  let c='';
+  if(curSub2==='Network Selection'){ c=sec('Network Selection',form(row('Network Selection',sel('netsel',['AUTO','FDD','3G Only']))))+applyRow()+helpbar();
+  } else if(curSub2==='APN'){ const a=S.apn;
+    c=`<div class="subtabs"><button class="active">APN</button></div>`+form(row('Current APN',txt('apn.current','Default',true))+row('Profile',sel('apn.profile',['Default'])+` <button class="btn light" style="padding:6px 12px">Add New</button>`)+row('PDP Type',sel('apn.pdp',['IPv4','IPv6','IPv4/IPv6']))+row('Profile Name',txt('apn.name'),true)+row('APN',txt('apn.apn'))+row('Authentication',sel('apn.auth',['NONE','PAP','CHAP']))+row('User Name',txt('apn.user'))+row('Password',pass('apn.pass')))+`<div class="apply-row"><button class="btn light" onclick="toast('Set as default.')">Set as default</button><button class="btn" onclick="savePage()">Apply</button></div>`+helpbar();
+  } else if(curSub2==='Operation Mode'){ c=sec('Operation Mode',form(row('Operation Mode',sel('opmode',['Route','Bridge']))))+applyRow()+helpbar();
+  } else if(curSub2==='Data Roaming'){ c=form(row('Data Roaming',radio('roaming',['Enabled','Disabled'])))+applyRow()+helpbar();
+  }
+  return nested(INET,curSub2,c,'Connection Settings');
+}
+/* --- Wireless Settings (Wi-Fi Settings) --- */
+const WIFI=['Wifi Switch','SSID','WPS','Advanced Settings','WLAN MAC Filter'];
+function grpWireless(){
+  if(!curSub2) curSub2='Wifi Switch';
+  const desc='Set up wireless hotspot so that your mobile phone or laptop could access network via it';
+  let c='';
+  if(curSub2==='Wifi Switch'){ c=form(row('Wi-Fi Switch',radio('wifi.switch',['Enabled','Disabled'])))+applyRow()+helpbar();
+  } else if(curSub2==='SSID'){ const w=S.wifi;
+    c=`<div class="subtabs"><button class="active">Main SSID</button><button onclick="toast('SSID1')">SSID1</button><button onclick="toast('SSID2')">SSID2</button><button onclick="toast('SSID3')">SSID3</button></div>`+
+      form(row('Network Name(SSID)',txt('wifi.ssid'),true)+row('',check('wifi.bcastck','SSID Broadcast',w.broadcast==='Enabled'?'yes':'no'))+row('Security Mode',sel('wifi.security',['WPA/WPA2-PSK(TKIP/AES)','WPA2-PSK(AES)','WPA-PSK(TKIP)','Disabled']))+row('Pass Phrase',pass('wifi.psk'),true)+row('',check('wifi.showpass','Display Password','no'))+row('Max Station Number',sel('wifi.max',['32','16','8','64'])))+applyRow();
+  } else if(curSub2==='WPS'){ c=form(row('WPS Switch',radio('wifi.wps',['Enabled','Disabled'])))+applyRow();
+  } else if(curSub2==='Advanced Settings'){ c=form(row('Channel',sel('wifi.channel',['Auto','1','2','3','4','5','6','7','8','9','10','11']))+row('Channel Bandwidth',sel('wifi.bw',['20MHz/40MHz','20MHz','40MHz']))+row('Transmit Power',sel('wifi.power',['High','Middle','Low'],'High')))+applyRow()+helpbar();
+  } else if(curSub2==='WLAN MAC Filter'){ c=form(row('MAC Filter',radio('wifi.macfilter',['Enabled','Disabled'],'Disabled'))+row('Filter Mode',sel('wifi.macmode',['Allow','Deny'],'Allow')))+sec('MAC List',`<table class="data"><tr><th>No.</th><th>MAC Address</th><th>Operation</th></tr><tr><td colspan="3" style="text-align:center;color:#9aa7b4">No entries</td></tr></table>`)+applyRow()+helpbar();
+  }
+  return nested(WIFI,curSub2,c,'Wi-Fi Settings',desc);
+}
+/* --- Home Network --- */
+function grpHomeNetwork(){
+  const t=(title,rows)=>sec(title,`<table class="data"><tr><th>No.</th><th>Host Name</th><th>IP Address</th><th></th><th>MAC Address</th></tr>`+rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>&#9998;</td><td>${r[2]}</td></tr>`).join('')+`</table>`);
+  return t('Wireless Access Device',[['Galaxy-A54-5G','192.168.1.159','DA:2D:6B:54:56:E4'],['SALE-71','192.168.1.167','9C:D6:43:BB:D6:FB']])+t('Cable Access Devices',[['CTS-39','192.168.1.164','1C:69:7A:04:20:E9']]);
+}
+/* --- Statistics Settings (Data Management) --- */
+function grpStatistics(){
+  return `<div class="sec-h" style="margin-top:0">Data Management</div><p style="color:#5a6b7b;font-size:12.5px;margin:8px 0 14px">You can create statistic plan, query used and left statistic</p>`+
+   form(row('Data Management',radio('data.mgmt',['Enabled','Disabled'])))+
+   `<div style="display:flex;gap:24px;align-items:center;margin:16px 0"><div class="gauge" style="--deg:0deg;width:110px;height:110px"><span style="font-size:18px">0</span></div>
+    <div class="legend" style="flex-direction:column;gap:8px"><span><i style="background:var(--green)"></i>0 MB Used</span><span><i style="background:#c3ccd6"></i>0 MB of remaining</span></div></div>`+
+   form(row('When reached 0%, 0 MB to remind me',txt('data.remind','0 MB'))+row('0 MB Data Plan',txt('data.plan','0 MB')))+
+   `<p style="color:#9aa7b4;font-size:12px;margin-top:10px">Data usage is approximate only. For actual usage, please refer to your network operator.</p>`+applyRow()+helpbar();
+}
+/* --- VPN Setting --- */
+function grpVPN(){
+  return sec('VPN Setting',form(row('VPN',radio('vpn',['Enabled','Disabled'],'Disabled'))+row('VPN Type',sel('vpntype',['PPTP','L2TP'],'PPTP'))+row('Server IP',txt('vpnserver',''))+row('User Name',txt('vpnuser',''))+row('Password',pass('vpnpass',''))))+applyRow()+helpbar();
+}
+
+/* ================= SMS ================= */
+function pageSMS(){
+  if(!curSub) curSub='Device';
+  const side=sidebar(['Device','SIM','Settings'],curSub,'goSub');
+  let c='';
+  if(curSub==='Device'){
+    c=`<div class="apply-row" style="margin-top:0;justify-content:flex-start;margin-bottom:12px"><button class="btn" onclick="toast('New SMS')">New</button><button class="btn light" onclick="toast('Deleted')">Delete</button><button class="btn" onclick="render()">Refresh</button></div>
+     <table class="data"><tr><th style="width:30px"><input type="checkbox"></th><th>Number</th><th>Content</th><th>Time</th></tr>
+     <tr><td><input type="checkbox"></td><td>100 &#128100; (1)</td><td style="direction:rtl;text-align:right">...ر دریافت کنید یا با کارشناسان پشتیبانی چت کنید. همین حالا این اپلیکیشن را دانلود و نصب کنید</td><td>11/26/2024 08:44:02</td></tr></table>`;
+  } else if(curSub==='SIM'){ c=`<table class="data"><tr><th style="width:30px"><input type="checkbox"></th><th>Number</th><th>Content</th><th>Time</th></tr><tr><td colspan="4" style="text-align:center;color:#9aa7b4">No messages on SIM</td></tr></table>`;
+  } else { c=form(row('SMS Center Number',txt('smscenter',''))+row('Save Location',sel('smsloc',['Device','SIM'],'Device')))+applyRow(); }
+  return layout('Device SMS (1/100)','',side,c,'goTab(\'Home\')');
+}
+/* ================= USSD ================= */
+function pageUSSD(){
+  const side=sidebar(['USSD'],'USSD','goSub');
+  const c=`<div class="sec-h" style="margin-top:0">USSD</div><div class="console" id="ussdOut" style="background:#fff;color:#333;border:1px solid var(--line);min-height:160px"></div>
+   <div style="display:flex;gap:10px;margin-top:12px"><input type="text" id="ussdIn" placeholder="*1#" style="flex:1"><button class="btn light" onclick="sendUSSD()">Send</button></div>`+helpbar();
+  return layout('USSD','',side,c,'goTab(\'Home\')');
+}
+function sendUSSD(){ const v=$('#ussdIn').value.trim(); if(!v)return; $('#ussdOut').textContent='> '+v+'\nRequest sent. Waiting for network response...'; setTimeout(()=>{ $('#ussdOut').textContent+='\nBalance: 0 MB. (simulated response)'; },900); }
+/* ================= Phonebook ================= */
+function pagePhonebook(){
+  if(!curSub) curSub='List';
+  const side=sidebar(['List','New','Send'],curSub,'goSub');
+  let c='';
+  if(curSub==='List'){
+    c=`<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><button class="btn light" onclick="toast('Deleted')">Delete</button><input type="text" placeholder="Search" style="flex:1"><select><option>All</option></select></div>
+     <table class="data"><tr><th style="width:30px"><input type="checkbox"></th><th>Name</th><th>Save Location</th><th>Mobile Number</th><th>Group</th></tr>
+     <tr><td><input type="checkbox"></td><td>Shatel Mobile Customer Support</td><td>&#128179;</td><td>+989981000000</td><td>-</td></tr>
+     <tr><td><input type="checkbox"></td><td>VMS Number</td><td>&#128179;</td><td>989981098198</td><td>-</td></tr></table>
+     <div style="display:flex;gap:8px;align-items:center;margin-top:12px"><button class="btn light" style="padding:4px 10px">&#171;</button><button class="btn" style="padding:4px 12px">1</button><button class="btn light" style="padding:4px 10px">&#187;</button><span class="hint">Page:</span><input type="text" style="min-width:50px;width:50px"><button class="btn light" style="padding:4px 12px">GO</button></div>`;
+  } else if(curSub==='New'){ c=form(row('Name',txt('pbname',''))+row('Mobile Number',txt('pbnum',''))+row('Save Location',sel('pbloc',['SIM','Device'],'SIM')))+applyRow();
+  } else { c=form(row('Number',txt('pbsend',''))+row('Content',`<textarea data-key="pbmsg" rows="4" style="width:100%;min-width:200px;border:1px solid #c3ccd6;border-radius:3px;padding:8px"></textarea>`))+`<div class="apply-row"><button class="btn" onclick="toast('Message sent.')">Send</button></div>`; }
+  return layout('Phonebook 2/350','',side,c,'goTab(\'Home\')');
+}
+/* ================= Firewall ================= */
+const FW=['Firewall Switch','Port Filtering','Port Mapping','Port Forwarding','URL Filtering','UPnP','DMZ','Rate Limiting'];
+function pageFirewall(){
+  if(!curSub) curSub='Firewall Switch';
+  const side=sidebar(FW,curSub,'goSub');
+  let c='';
+  if(curSub==='Firewall Switch'){ c=form(row('Switch',radio('firewall',['Enabled','Disabled'])))+applyRow();
+  } else if(curSub==='Port Forwarding'){
+    c=form(row('Port Forwarding',radio('pf',['Enabled','Disabled'])))+applyRow()+
+      sec('Port Forwarding Settings',form(row('Src. Port',txt('pf.src',''),true,'(1~65000)')+row('Dest. IP Address',txt('pf.ip',''),true,'(e.g., 192.168.0.101)')+row('Dest. Port',txt('pf.dst',''),true,'(1~65000)')+row('Protocol',sel('pf.proto',['TCP+UDP','TCP','UDP']))+row('Comment',txt('pf.comment',''),true))+`<div class="apply-row"><button class="btn" onclick="addVS()">Apply</button></div>`,true)+
+      sec('Current Virtual Servers in system',`<table class="data"><tr><th style="width:30px"><input type="checkbox"></th><th>Src. Port</th><th>Dest. IP Address</th><th>Dest. Port</th><th>Protocol</th><th>Comment</th></tr>`+(S.vs.length?S.vs.map(v=>`<tr><td><input type="checkbox"></td><td>${esc(v.src)}</td><td>${esc(v.ip)}</td><td>${esc(v.dst)}</td><td>${esc(v.proto)}</td><td>${esc(v.comment)}</td></tr>`).join(''):`<tr><td colspan="6" style="text-align:center;color:#9aa7b4">No entries</td></tr>`)+`</table><div class="apply-row"><button class="btn light" onclick="S.vs=[];persist();render()">Delete</button></div>`,true);
+  } else if(curSub==='Port Filtering'){ c=form(row('Port Filtering',radio('portfilter',['Enabled','Disabled'],'Disabled')))+sec('Filter Rules',`<table class="data"><tr><th>No.</th><th>Protocol</th><th>Port Range</th><th>Action</th></tr><tr><td colspan="4" style="text-align:center;color:#9aa7b4">No entries</td></tr></table>`)+applyRow()+helpbar();
+  } else if(curSub==='Port Mapping'){ c=form(row('Port Mapping',radio('portmap',['Enabled','Disabled'],'Disabled')))+sec('Mapping Rules',`<table class="data"><tr><th>No.</th><th>External Port</th><th>Internal IP</th><th>Internal Port</th></tr><tr><td colspan="4" style="text-align:center;color:#9aa7b4">No entries</td></tr></table>`)+applyRow()+helpbar();
+  } else if(curSub==='URL Filtering'){ c=form(row('URL Filtering',radio('urlfilter',['Enabled','Disabled'],'Disabled'))+row('URL',txt('urlf','')))+applyRow()+helpbar();
+  } else if(curSub==='UPnP'){ c=form(row('UPnP',radio('upnp',['Enabled','Disabled'],'Enabled')))+applyRow()+helpbar();
+  } else if(curSub==='DMZ'){ c=form(row('DMZ',radio('dmz',['Enabled','Disabled'],'Disabled'))+row('DMZ Host IP',txt('dmzip','')))+applyRow()+helpbar();
+  } else if(curSub==='Rate Limiting'){ c=form(row('Rate Limiting',radio('ratelimit',['Enabled','Disabled'],'Disabled'))+row('Upstream (Kbps)',txt('rlup',''))+row('Downstream (Kbps)',txt('rldown','')))+applyRow()+helpbar();
+  }
+  return layout('Firewall','',side,c,'goTab(\'Home\')');
+}
+function addVS(){ collect(); const src=get('pf.src'),ip=get('pf.ip'),dst=get('pf.dst'); if(!src||!ip||!dst){ toast('Please fill Src. Port, Dest. IP and Dest. Port.'); return; } S.vs.push({src,ip,dst,proto:get('pf.proto'),comment:get('pf.comment')}); persist(); set('pf.src','');set('pf.ip','');set('pf.dst','');set('pf.comment',''); toast('Virtual server added.'); render(); }
+
+/* ================= System Settings ================= */
+const SYS=['System Setting','System Upgrade','Network Tools','Reboot'];
+function pageSystem(){
+  if(!curSub) curSub='System Setting';
+  const side=sidebar(SYS,curSub,'goSub');
+  let c='';
+  if(curSub==='System Setting'){
+    if(!curTab2) curTab2='Time Setting';
+    const tabs=`<div class="subtabs">${['Time Setting','Modify Password','Restore Factory Setting'].map(t=>`<button class="${t===curTab2?'active':''}" onclick="goTab2('${t}')">${t}</button>`).join('')}</div>`;
+    let inner='';
+    if(curTab2==='Time Setting'){ inner=form(row('Current Local Time',txt('curtime','2024-12-08 10:00:16 Sunday',true))+row('Time Set Mode',sel('time.mode',['Sntp auto Synchronization','Manual']))+row('SNTP Server1',sel('time.sntp',['time-nw.nist.gov','time.google.com','pool.ntp.org']),true)+row('Time Zone',sel('time.tz',['(GMT+03:30) Teheran','(GMT+00:00) Greenwich','(GMT+04:00) Dubai']))+row('Daylight Saving Time',sel('time.dst',['Disable','Enable'])))+applyRow();
+    } else if(curTab2==='Modify Password'){ inner=form(row('Current User Name',txt('auth.user',S.auth.user,true))+row('Current Password',pass('curpass',''),true)+row('New Password',pass('newpass',''),true)+row('Confirm Password',pass('confpass',''),true))+`<div class="apply-row"><button class="btn" onclick="changePass()">Apply</button></div>`;
+    } else { inner=`<p style="color:#3a4a5a;margin:10px 0 16px">Restore the device to its factory default settings. All your configurations will be erased.</p><div class="apply-row" style="justify-content:flex-start"><button class="btn" onclick="factoryReset()">Restore Factory Setting</button></div>`; }
+    c=tabs+inner;
+  } else if(curSub==='System Upgrade'){ c=sec('System Upgrade',form(row('Current Version',txt('fwver',S.internet.fw,true))+row('Upgrade File',`<input type="file" id="upFile">`))+`<div class="apply-row"><button class="btn" onclick="doUpgrade()">Upgrade</button></div>`)+helpbar();
+  } else if(curSub==='Network Tools'){
+    if(!curTab2) curTab2='Ping';
+    const tabs=`<div class="subtabs">${['Ping','Trace','Pass Route'].map(t=>`<button class="${t===curTab2?'active':''}" onclick="goTab2('${t}')">${t}</button>`).join('')}</div>`;
+    const c2=form(row('Count',num('nt.count',1,100))+row('',check('nt.cycle','Cycle','no'))+row('URL or IP',txt('nt.host','8.8.8.8'),true))+`<div class="apply-row" style="justify-content:flex-start"><button class="btn light" onclick="doPing()">start</button><button class="btn light" onclick="stopPing()">stop</button></div><div class="console" id="pingOut"></div>`;
+    c=tabs+c2;
+  } else if(curSub==='Reboot'){ c=`<p style="color:#3a4a5a;margin:10px 0 16px">Reboot the device. The network will be temporarily unavailable.</p><div class="apply-row" style="justify-content:flex-start"><button class="btn" onclick="doReboot()">Reboot</button></div>`; }
+  return layout('System Settings','',side,c,'goTab(\'Home\')');
+}
+function changePass(){ collect(); const np=get('newpass'),cp=get('confpass'); if(!np){toast('Enter a new password.');return;} if(np!==cp){toast('Passwords do not match.');return;} S.auth.pass=np; persist(); toast('Password changed.'); }
+function factoryReset(){ confirmModal('Restore factory settings? All configurations will be erased.',()=>{ localStorage.removeItem('l443'); S=JSON.parse(JSON.stringify(DEFAULTS)); toast('Factory reset complete.'); render(); }); }
+function doUpgrade(){ const f=$('#upFile'); if(!f||!f.files.length){toast('Please select an upgrade file.');return;} toast('Upgrading... (simulated)'); }
+function doReboot(){ confirmModal('Reboot the device now?',()=>{ toast('Rebooting...'); setTimeout(()=>{ S.uptime=0; persist(); toast('Device restarted.'); render(); },1200); }); }
+let pingTimer=null;
+function doPing(){ collect(); const host=get('nt.host')||'8.8.8.8'; const out=$('#pingOut'); out.textContent='PING '+host+' ('+host+'): 56 data bytes\n'; let n=0; clearInterval(pingTimer); pingTimer=setInterval(()=>{ const t=(Math.random()*180+40).toFixed(3); out.textContent+='64 bytes from '+host+': seq='+n+' ttl=53 time='+t+' ms\n'; out.scrollTop=out.scrollHeight; n++; if(n>=6){clearInterval(pingTimer);pingTimer=null; out.textContent+='\n--- '+host+' ping statistics ---\n6 packets transmitted, 6 received, 0% packet loss\n';} },500); }
+function stopPing(){ clearInterval(pingTimer); pingTimer=null; }
+
+/* ================= render router ================= */
+function render(){
+  renderNav();
+  let h='';
+  if(curTab==='Home') h=pageHome();
+  else if(curTab==='Quick Settings') h=pageQuick();
+  else if(curTab==='Device Settings') h=pageDevice();
+  else if(curTab==='SMS') h=pageSMS();
+  else if(curTab==='USSD') h=pageUSSD();
+  else if(curTab==='Phonebook') h=pagePhonebook();
+  else if(curTab==='Firewall') h=pageFirewall();
+  else if(curTab==='System Settings') h=pageSystem();
+  else if(curTab==='LTE INFO') h=pageLTE();
+  $('#page').innerHTML=h;
+}
+
+/* ================= login ================= */
+function doLogin(){ const u=$('#loginUser').value.trim(),p=$('#loginPass').value; if(u===S.auth.user&&p===S.auth.pass){ $('#loginWrap').style.display='none'; $('#app').style.display='block'; render(); } else { $('#loginErr').textContent='Invalid username or password. (default: admin / admin)'; } }
+function logout(){ $('#app').style.display='none'; $('#loginWrap').style.display='flex'; $('#loginPass').value=''; }
+$('#loginBtn').onclick=doLogin;
+$('#loginPass').addEventListener('keydown',e=>{ if(e.key==='Enter')doLogin(); });
+$('#logoutBtn').onclick=logout;
+setInterval(()=>{ if($('#app').style.display==='block'){ S.uptime+=30; } },30000);
+</script>
+</body>
+</html>
